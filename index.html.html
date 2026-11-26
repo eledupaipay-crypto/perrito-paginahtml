@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hogares con Patas | Adopción Animal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e9ddff;
+    color: #39265b;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='%238b68bd' fill-opacity='.13'%3E%3Cellipse cx='35' cy='35' rx='8' ry='12'/%3E%3Cellipse cx='55' cy='25' rx='8' ry='12'/%3E%3Cellipse cx='75' cy='28' rx='8' ry='12'/%3E%3Cellipse cx='94' cy='43' rx='8' ry='12'/%3E%3Cpath d='M65 45 Q35 65 48 85 Q65 105 82 85 Q95 65 65 45Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ENCABEZADO */
+
+header {
+    background: white;
+    padding: 12px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 12px #00000015;
+}
+
+.logo img {
+    width: 190px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+nav a {
+    text-decoration: none;
+    color: #6841a5;
+    font-weight: bold;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #ffad32;
+}
+
+/* PORTADA */
+
+.hero {
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    color: #51317e;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 span {
+    color: #a278d1;
+}
+
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #5e526d;
+}
+
+.hero img {
+    width: 420px;
+    max-width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px #00000020;
+}
+
+.btn {
+    display: inline-block;
+    background: #7549ad;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 22px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #503078;
+}
+
+/* SECCIONES */
+
+section {
+    padding: 50px 8%;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo h2 {
+    font-size: 34px;
+    color: #51317e;
+    margin-bottom: 10px;
+}
+
+.titulo p {
+    color: #6b5d79;
+}
+
+/* BUSCADOR */
+
+.busqueda {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.busqueda input,
+.busqueda select {
+    padding: 13px;
+    border: 1px solid #b99bdc;
+    border-radius: 20px;
+    margin: 5px;
+    outline: none;
+}
+
+/* MASCOTAS */
+
+.mascotas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #00000015;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.contenido {
+    padding: 20px;
+}
+
+.contenido h3 {
+    color: #6841a5;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.contenido p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #62576e;
+}
+
+.datos {
+    background: #f3edff;
+    padding: 13px;
+    border-radius: 12px;
+    line-height: 1.9;
+    margin: 12px 0;
+}
+
+.estado {
+    background: #e1f5df;
+    color: #36733c;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* VACUNAS */
+
+.vacunas {
+    background: #fff9e9;
+    padding: 13px;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+.vacunas button {
+    background: #6841a5;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* ALBERGUES */
+
+.albergues {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.albergue {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #00000015;
+}
+
+.albergue img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.albergue div {
+    padding: 20px;
+}
+
+.albergue h3 {
+    color: #6841a5;
+    margin-bottom: 10px;
+}
+
+.albergue p {
+    line-height: 1.6;
+    color: #62576e;
+}
+
+.albergue a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #6841a5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* PROCESO */
+
+.proceso {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.paso {
+    text-align: center;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.paso h3 {
+    color: #6841a5;
+    margin: 12px;
+}
+
+.paso p {
+    line-height: 1.5;
+}
+
+/* FOOTER */
+
+footer {
+    background: #40266d;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    line-height: 1.8;
+}
+
+/* VENTANA DE INFORMACIÓN */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-contenido {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 100%;
+    line-height: 1.8;
+}
+
+.modal-contenido h3 {
+    color: #6841a5;
+    margin-bottom: 15px;
+}
+
+.cerrar {
+    float: right;
+    cursor: pointer;
+    font-size: 25px;
+    border: none;
+    background: none;
+}
+
+@media(max-width:650px) {
+    header {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Logo Hogares con Patas">
+    </div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#adopcion">Adopta</a>
+        <a href="#albergues">Albergues</a>
+        <a href="#proceso">Cómo adoptar</a>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+
+<div class="hero" id="inicio">
+
+    <div class="hero-text">
+        <h1>Un hogar para cada <span>patita</span></h1>
+
+        <p>
+            Bienvenido a Hogares con Patas.
+            Somos un proyecto social que busca conectar
+            perros y gatos en adopción con familias
+            responsables que quieran brindarles una
+            segunda oportunidad.
+        </p>
+
+        <a href="#adopcion" class="btn">
+            Conoce a nuestros animalitos
+        </a>
+    </div>
+
+    <img
+        src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=85"
+        alt="Perro buscando un hogar"
+    >
+
+</div>
+
+<!-- ADOPCIONES -->
+
+<section id="adopcion">
+
+    <div class="titulo">
+        <h2>🐾 Perritos en adopción</h2>
+        <p>Ellos están esperando encontrar una familia.</p>
+    </div>
+
+    <div class="busqueda">
+        <input
+            type="text"
+            id="buscar"
+            placeholder="Buscar por nombre o raza..."
+        >
+
+        <select id="edad">
+            <option value="">Todas las edades</option>
+            <option value="Cachorro">Cachorros</option>
+            <option value="Joven">Jóvenes</option>
+            <option value="Adulto">Adultos</option>
+        </select>
+    </div>
+
+    <div class="mascotas" id="listaMascotas">
+
+        <!-- MASCOTA 1 -->
+
+        <div class="tarjeta" data-nombre="max mestizo" data-edad="Adulto">
+
+            <img
+                src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=85"
+                alt="Max"
+            >
+
+            <div class="contenido">
+
+                <span class="estado">Disponible para adopción</span>
+
+                <h3>Max</h3>
+
+                <div class="datos">
+                    <p>Edad: 3 años</p>
+                    <p>Raza: Mestizo</p>
+                    <p>Sexo: Macho</p>
+                    <p>Tamaño: Mediano</p>
+                </div>
+
+                <p>Es cariñoso, tranquilo y disfruta de los paseos.</p>
+
+                <div class="vacunas">
+                    <b>Documento de vacunación</b><br>
+                    <button onclick="verVacunas('Max')">
+                        Ver cartilla de vacunas
+                    </button>
+                </div>
+
+                <button class="btn" onclick="adoptar('Max')">
+                    Quiero adoptarlo
+                </button>
+
+            </div>
+        </div>
+
+        <!-- MASCOTA 2 -->
+
+        <div class="tarjeta" data-nombre="luna mestiza" data-edad="Joven">
+
+            <img
+                src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=85"
+                alt="Luna"
+            >
+
+            <div class="contenido">
+
+                <span class="estado">Disponible para adopción</span>
+
+                <h3>Luna</h3>
+
+                <div class="datos">
+                    <p>Edad: 1 año</p>
+                    <p>Raza: Mestiza</p>
+                    <p>Sexo: Hembra</p>
+                    <p>Tamaño: Pequeño</p>
+                </div>
+
+                <p>Es juguetona, alegre y le encanta recibir cariño.</p>
+
+                <div class="vacunas">
+                    <b>Documento de vacunación</b><br>
+                    <button onclick="verVacunas('Luna')">
+                        Ver cartilla de vacunas
+                    </button>
+                </div>
+
+                <button class="btn" onclick="adoptar('Luna')">
+                    Quiero adoptarla
+                </button>
+
+            </div>
+        </div>
+
+        <!-- MASCOTA 3 -->
+
+        <div class="tarjeta" data-nombre="toby mestizo" data-edad="Cachorro">
+
+            <img
+                src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=85"
+                alt="Toby"
+            >
+
+            <div class="contenido">
+
+                <span class="estado">Disponible para adopción</span>
+
+                <h3>Toby</h3>
+
+                <div class="datos">
+                    <p>Edad: 5 meses</p>
+                    <p>Raza: Mestizo</p>
+                    <p>Sexo: Macho</p>
+                    <p>Tamaño: Pequeño</p>
+                </div>
+
+                <p>Es curioso, juguetón y busca una familia que lo cuide.</p>
+
+                <div class="vacunas">
+                    <b>Documento de vacunación</b><br>
+                    <button onclick="verVacunas('Toby')">
+                        Ver cartilla de vacunas
+                    </button>
+                </div>
+
+                <button class="btn" onclick="adoptar('Toby')">
+                    Quiero adoptarlo
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:25px;color:#6841a5">
+        Los perfiles son ejemplos de demostración.
+        Reemplaza los datos por los registros reales de los animales.
+    </p>
+
+</section>
+
+<!-- ALBERGUES -->
+
+<section id="albergues">
+
+    <div class="titulo">
+        <h2>🏠 Albergues cercanos</h2>
+        <p>Encuentra centros de rescate y adopción en Lima.</p>
+    </div>
+
+    <div class="albergues">
+
+        <div class="albergue">
+
+            <img
+                src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=85"
+                alt="Perros en albergue"
+            >
+
+            <div>
+                <h3>Albergues de San Borja</h3>
+                <p>Encuentra centros de atención y adopción de mascotas en San Borja.</p>
+
+                <a target="_blank"
+                   href="https://www.google.com/maps/search/albergues+de+animales+San+Borja+Lima">
+                   Ver ubicación →
+                </a>
+            </div>
+
+        </div>
+
+        <div class="albergue">
+
+            <img
+                src="https://images.unsplash.com/photo-1551717743-49959800b1f6?auto=format&fit=crop&w=700&q=85"
+                alt="Perro rescatado"
+            >
+
+            <div>
+                <h3>Albergues de Surco</h3>
+                <p>Consulta centros de rescate y organizaciones de protección animal.</p>
+
+                <a target="_blank"
+                   href="https://www.google.com/maps/search/albergues+de+animales+Surco+Lima">
+                   Ver ubicación →
+                </a>
+            </div>
+
+        </div>
+
+        <div class="albergue">
+
+            <img
+                src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=700&q=85"
+                alt="Perro acompañado"
+            >
+
+            <div>
+                <h3>Albergues de Miraflores</h3>
+                <p>Descubre organizaciones que ayudan a los animales abandonados.</p>
+
+                <a target="_blank"
+                   href="https://www.google.com/maps/search/albergues+de+animales+Miraflores+Lima">
+                   Ver ubicación →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:25px">
+        <a class="btn" target="_blank"
+           href="https://www.google.com/maps/search/albergues+de+animales+Lima">
+           Buscar más albergues en Lima
+        </a>
+    </p>
+
+</section>
+
+<!-- PROCESO DE ADOPCIÓN -->
+
+<section id="proceso">
+
+    <div class="titulo">
+        <h2>¿Cómo puedes adoptar?</h2>
+        <p>El proceso para darle una nueva oportunidad a una mascota.</p>
+    </div>
+
+    <div class="proceso">
+
+        <div class="paso">
+            <h2>🐶</h2>
+            <h3>1. Conoce</h3>
+            <p>Explora las fichas de los animales disponibles.</p>
+        </div>
+
+        <div class="paso">
+            <h2>📋</h2>
+            <h3>2. Solicita</h3>
+            <p>Contacta con el albergue y completa la solicitud.</p>
+        </div>
+
+        <div class="paso">
+            <h2>❤️</h2>
+            <h3>3. Adopta</h3>
+            <p>Prepara tu hogar y brinda una vida llena de cuidados.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+    <h2>Hogares con Patas 🐾</h2>
+
+    <p>Una segunda oportunidad para quienes más nos necesitan.</p>
+
+    <p>Adopta, cuida y transforma una vida.</p>
+
+    <p>© 2026 Hogares con Patas | Proyecto Social</p>
+</footer>
+
+<!-- VENTANA EMERGENTE -->
+
+<div class="modal" id="modal">
+    <div class="modal-contenido">
+        <button class="cerrar" onclick="cerrarModal()">×</button>
+        <div id="informacion"></div>
+    </div>
+</div>
+
+<script>
+
+// BUSCADOR DE MASCOTAS
+
+const buscar = document.getElementById("buscar");
+const edad = document.getElementById("edad");
+
+function filtrarMascotas() {
+
+    let texto = buscar.value.toLowerCase();
+    let filtroEdad = edad.value;
+
+    document.querySelectorAll(".tarjeta").forEach(tarjeta => {
+
+        let nombre = tarjeta.dataset.nombre;
+        let categoria = tarjeta.dataset.edad;
+
+        let coincideNombre = nombre.includes(texto);
+        let coincideEdad = !filtroEdad || categoria === filtroEdad;
+
+        tarjeta.style.display =
+            coincideNombre && coincideEdad ? "block" : "none";
+
+    });
+}
+
+buscar.addEventListener("input", filtrarMascotas);
+edad.addEventListener("change", filtrarMascotas);
+
+
+// DOCUMENTOS DE VACUNACIÓN
+
+function verVacunas(nombre) {
+
+    document.getElementById("informacion").innerHTML = `
+        <h2>Cartilla sanitaria de ${nombre}</h2>
+
+        <p><b>Documento de vacunación</b></p>
+
+        <p>Este espacio permite consultar el documento
+        sanitario del animal.</p>
+
+        <p><b>Estado:</b> Pendiente de adjuntar documento real.</p>
+
+        <p>En la versión definitiva se deberá incorporar
+        la cartilla emitida por el veterinario, con las
+        vacunas aplicadas, fechas, firma y sello profesional.</p>
+
+        <p>Este ejemplo no acredita que el animal esté vacunado.</p>
+    `;
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+
+// SOLICITUD DE ADOPCIÓN
+
+function adoptar(nombre) {
+
+    document.getElementById("informacion").innerHTML = `
+        <h2>Solicitud de adopción</h2>
+
+        <p>Has seleccionado a <b>${nombre}</b>.</p>
+
+        <p>La adopción responsable comienza conociendo
+        las necesidades de tu futura mascota.</p>
+
+        <p>Contacta con el albergue responsable para
+        continuar con el proceso de adopción.</p>
+    `;
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+
+// CERRAR VENTANA
+
+function cerrarModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    if (event.target === document.getElementById("modal")) {
+        cerrarModal();
+    }
+}
+
+</script>
+
+</body>
+</html>
